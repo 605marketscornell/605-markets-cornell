@@ -1,0 +1,51 @@
+# Refreshes the prediction tracker from FRED and publishes site/ to GitHub Pages.
+#
+# OFF until launch: it only runs when started by hand from the Actions tab.
+# At launch, uncomment the schedule below so it runs every weekday morning.
+name: Update predictions and publish
+
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: "30 11 * * 1-5"  # 6:30am Eastern (7:30am during daylight time), Mon-Fri
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pull latest FRED data into the tracker
+        run: python3 scripts/update_predictions.py site
+      - name: Commit refreshed numbers
+        run: |
+          git config user.name "605 Markets bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add site
+          git diff --cached --quiet || git commit -m "Refresh prediction tracker"
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
