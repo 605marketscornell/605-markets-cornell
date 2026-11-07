@@ -115,9 +115,9 @@
   <div class="section-body">
     <p class="display-sm">Get In Touch.</p>
     <div class="contact-row">
-      <a class="btn" href="#contact" title="Questions email coming soon">Write to us</a><a class="btn" href="#contact" title="LinkedIn link coming soon">LinkedIn ↗</a>
+      <a class="btn" href="mailto:605markets.cornell@gmail.com">Write to us</a><a class="btn" href="#contact" title="LinkedIn link coming soon">LinkedIn ↗</a>
     </div>
-    <p class="contact-email"><span class="tbd" title="Fill in before launch">[questions email, coming soon]</span> · <span class="tbd" title="Fill in before launch">[LinkedIn page]</span></p>
+    <p class="contact-email"><a href="mailto:605markets.cornell@gmail.com">605markets.cornell@gmail.com</a> ·<span class="tbd" title="Fill in before launch">[LinkedIn page]</span></p>
   </div>
 </section>
 
@@ -132,11 +132,26 @@
 
 <script>
 (function(){
+  // Newsletter sign-ups go to the club's Google Form (owned by 605markets.cornell@gmail.com);
+  // responses land in its linked Google Sheet. Fill both values from the form's pre-filled link:
+  //   FORM_ID: the long id in .../forms/d/e/FORM_ID/viewform
+  //   ENTRY:   the entry.123456789 name of the email question
+  var FORM_ID = '';
+  var ENTRY = '';
   var f=document.getElementById('signup'); if(!f) return;
-  var m=document.getElementById('signup-msg'), e=document.getElementById('signup-email');
+  var m=document.getElementById('signup-msg'), e=document.getElementById('signup-email'), b=f.querySelector('button');
   f.addEventListener('submit',function(ev){ ev.preventDefault();
-    if(!e.value||!e.checkValidity()){ m.textContent='Enter a valid email address.'; e.focus(); return; }
-    m.textContent='Sign-up opens when the site launches. Nothing was submitted.'; });
+    var v=e.value.trim();
+    if(!v||!e.checkValidity()){ m.textContent='Enter a valid email address.'; e.focus(); return; }
+    if(!FORM_ID||!ENTRY){ m.textContent='Sign-up opens soon. Nothing was submitted yet.'; return; }
+    b.disabled=true; m.textContent='Subscribing…';
+    var body=new URLSearchParams(); body.append(ENTRY, v);
+    // Google Forms does not send CORS headers, so the response is opaque: a resolved fetch means it was sent.
+    fetch('https://docs.google.com/forms/d/e/'+FORM_ID+'/formResponse',{method:'POST',mode:'no-cors',body:body})
+      .then(function(){ f.reset(); m.textContent='You’re subscribed. The next issue will land in your inbox.'; })
+      .catch(function(){ m.innerHTML='That didn’t go through. Try again, or email <a href="mailto:605markets.cornell@gmail.com">605markets.cornell@gmail.com</a>.'; })
+      .finally(function(){ b.disabled=false; });
+  });
 })();
 </script>
 
