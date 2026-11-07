@@ -32,7 +32,7 @@ CLAIMS = [
         "series": ["BAMLH0A1HYBB"], "combine": lambda a: a,
         "entry": dt.date(2026, 11, 4), "deadline": dt.date(2027, 3, 31),
         "target": 2.50, "direction": "<=", "fmt": lambda v: f"{v:.2f}%",
-        "color": "var(--d-hy)",
+        "color": "var(--d-rx)",
     },
     {
         "id": "rates", "page": "report-who-buys-the-long-end.html", "kind": "series",
