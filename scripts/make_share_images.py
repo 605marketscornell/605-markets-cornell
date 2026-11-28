@@ -13,7 +13,7 @@ need an absolute image URL.
 import html, re, subprocess, tempfile
 from pathlib import Path
 
-SITE_URL = ""  # e.g. "https://cornell.605-markets.com" at launch
+SITE_URL = "https://605marketscu.com"
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 OUT = SITE / "share"

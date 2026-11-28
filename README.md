@@ -5,7 +5,7 @@ The Cornell chapter's site. Plain HTML and CSS, no build step.
 ```
 site/        everything that gets published (pages, styles.css, photos/, share/)
 scripts/     tools that run on your machine or in GitHub Actions; never published
-.github/     the daily update-and-publish job (switched off until launch)
+.github/     the weekly (Monday) update-and-publish job (switched off until launch)
 ```
 
 ## Everyday commands
@@ -32,18 +32,24 @@ To add a prediction for a new report, add one entry to `CLAIMS` at the top of
 `scripts/update_predictions.py` and put `<!--live:ID:...--><!--/live-->`
 markers where the chart and status should go (copy an existing report).
 
+**Prediction deadlines:** the writer picks the deadline. If they don't pick one,
+it's 8 weeks from the day the report is written.
+
 ## Status
 
-On hold until Cornell registers the club. Until then: repo private, Pages off,
-no domain, daily job off. The live artifact on claude.ai is still the shared copy.
+Getting ready to launch. Cornell did not register the club as a student
+organization, so the site launches on its own domain, `605marketscu.com`.
+Until launch: repo private, Pages off, weekly job off.
 
-## Launch checklist (after Cornell approval)
+## Launch checklist
 
-1. Decide the domain: `cornell.605-markets.com` (ask the UChicago founders) or our own.
+1. Buy `605marketscu.com` under the club email (605markets.cornell@gmail.com),
+   with WHOIS privacy on.
 2. Create the club GitHub account/org with the shared club email; push this repo.
-3. Set `SITE_URL` in `scripts/make_share_images.py`, run it, commit.
-4. Fix remaining placeholders: the "Written [date]" on *Who Buys the Long End?*,
-   its Draft label, the Contact email and LinkedIn, the newsletter form.
+3. Set `SITE_URL = "https://605marketscu.com"` in `scripts/make_share_images.py`,
+   run it, commit.
+4. Hook up the newsletter: fill in `FORM_ID` and `ENTRY` in the `index.html`
+   script from the Google Form's pre-filled link (or hide the section).
 5. Make the repo public; Settings → Pages → Source: GitHub Actions.
 6. Settings → Pages → Custom domain; add the DNS records GitHub shows; tick Enforce HTTPS.
 7. Uncomment the schedule in `.github/workflows/publish.yml`; run it once by hand.
