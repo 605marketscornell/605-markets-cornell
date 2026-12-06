@@ -11,7 +11,7 @@
 <meta name="description" content="Every falsifiable claim from 6:05 Markets at Cornell, settled against public data.">
 <meta name="theme-color" content="#faf9f6">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@700&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261206h">
 <!--share-->
 <meta property="og:site_name" content="6:05 Markets at Cornell">
 <meta property="og:type" content="website">
@@ -39,17 +39,25 @@
 
 <div class="page">
   <header class="page-head">
-    <p class="eyebrow"><!--live:counts-->4 made · 4 open · 0 settled<!--/live--></p>
+    <p class="eyebrow"><!--live:counts-->5 made · 5 open · 0 settled<!--/live--></p>
     <h1 class="page-title">Predictions</h1>
   </header>
   <div class="chips" role="group" aria-label="Filter predictions">
     <button class="chip" type="button" aria-pressed="true">All</button><button class="chip" type="button" aria-pressed="false">Open</button><button class="chip" type="button" aria-pressed="false">Settled</button>
-    <span class="chip-sep" aria-hidden="true"></span><button class="chip" type="button" aria-pressed="false">Oil and Gas</button><button class="chip" type="button" aria-pressed="false">Rates</button><button class="chip" type="button" aria-pressed="false">Restructuring &amp; Distressed Credit</button>
+    <span class="chip-sep" aria-hidden="true"></span><button class="chip" type="button" aria-pressed="false">Oil and Gas</button><button class="chip" type="button" aria-pressed="false">Prediction Markets</button><button class="chip" type="button" aria-pressed="false">Rates</button><button class="chip" type="button" aria-pressed="false">Restructuring &amp; Distressed Credit</button>
   </div>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Claim</th><th>Series</th><th>Target</th><th>By</th><th>Series since entry</th><th>Progress</th></tr></thead>
       <tbody>
+        <tr data-status="Open" data-desk="Prediction Markets">
+          <td class="claim-cell"><span class="kicker"><span class="desk" style="color:var(--d-pm)">Prediction Markets</span></span><a href="report-if-they-survive.html">A U.S. exchange owned or operated by CME Group, Cboe, ICE or Nasdaq lists a perpetual contract on an individual U.S. stock by 31 December 2027.</a></td>
+          <td class="m">CFTC product filings;<br>exchange announcements</td>
+          <td class="m">at least one listing</td>
+          <td class="m">31 Dec 2027</td>
+          <td><div class="spark-empty">Event claim,<br>no series chart</div></td>
+          <td><!--live:perps:progress--><div class="progress is-open"><div class="row"><span>Open</span><span>390 days left</span></div><div class="bar"><span style="width:0%"></span></div></div><!--/live--></td>
+        </tr>
         <tr data-status="Open" data-desk="Restructuring &amp; Distressed Credit">
           <td class="claim-cell"><span class="kicker"><span class="desk" style="color:var(--d-rx)">Restructuring &amp; Distressed Credit</span></span><a href="report-weakest-junk-bonds.html">The ICE BofA BB US High Yield Index OAS will be at or below 2.50% on 31 March 2027.</a></td>
           <td class="m">BB high-yield OAS<br>(FRED BAMLH0A1HYBB)</td>

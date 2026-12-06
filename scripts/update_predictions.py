@@ -46,6 +46,11 @@ CLAIMS = [
         "entry": dt.date(2026, 10, 1), "deadline": dt.date(2026, 12, 31),
         "result": None,  # set to "hit" or "missed" once settled
     },
+    {
+        "id": "perps", "page": "report-if-they-survive.html", "kind": "event",
+        "entry": dt.date(2026, 12, 6), "deadline": dt.date(2027, 12, 31),
+        "result": None,  # set to "hit" or "missed" once settled
+    },
 ]
 
 

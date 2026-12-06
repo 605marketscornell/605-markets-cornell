@@ -298,3 +298,27 @@ figcaption{font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var
   .prose p{font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* print / PDF: keep the wordmark, drop site navigation */
+@media print{.nav-links,.skip-link,.strip,.byline a,.author-links{display:none!important}}
+
+/* tall chart floated beside the paragraphs that follow it */
+.fig-side{display:block;margin:8px 0}
+.fig-side::after{content:"";display:block;clear:both}
+.fig-side figure{float:left;width:300px;margin:6px 32px 12px 0}
+.fig-side figure img{width:100%;height:auto;display:block}
+.fig-side .figure-title{font-size:17px!important;line-height:1.35}
+.fig-side>p{margin-bottom:20px;display:flow-root}
+.fig-side>p:last-child{margin-bottom:0}
+@media (max-width:640px){.fig-side figure{float:none;width:auto;max-width:260px;margin:0 0 20px}}
+
+/* article tables stay inside the text column: headers wrap, wide tables scroll on small screens */
+.table-scroll{overflow-x:auto;max-width:100%}
+.scen th{white-space:normal;vertical-align:bottom;line-height:1.5}
+@media print{
+  @page{margin:14mm 12mm}
+  .prose h2{break-after:avoid}
+  tr,figure,.fig-side,.claim-box,.sources li,.authors{break-inside:avoid}
+  thead{display:table-header-group}
+  .table-scroll+.table-note{break-before:avoid}
+}
