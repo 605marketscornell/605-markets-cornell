@@ -1,9 +1,14 @@
 # Refreshes the prediction tracker from FRED and publishes site/ to GitHub Pages.
 #
-# Runs once a week, Monday morning, and can also be started by hand from the Actions tab.
+# Runs on every push to main (so new reports go live right away), once a week on
+# Monday morning, and can also be started by hand from the Actions tab.
+# The bot's own "Refresh prediction tracker" push does not start another run:
+# GitHub never triggers workflows from pushes made with the built-in token.
 name: Update predictions and publish
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: "30 11 * * 1"  # Mondays, 6:30am Eastern (7:30am during daylight time)

@@ -5,7 +5,7 @@ The Cornell chapter's site. Plain HTML and CSS, no build step.
 ```
 site/        everything that gets published (pages, styles.css, photos/, share/)
 scripts/     tools that run on your machine or in GitHub Actions; never published
-.github/     the weekly (Monday) update-and-publish job (switched off until launch)
+.github/     the update-and-publish job: runs on every push to main and every Monday
 ```
 
 ## Everyday commands
